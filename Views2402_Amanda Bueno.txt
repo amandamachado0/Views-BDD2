@@ -1,0 +1,118 @@
+CV3096629
+
+
+CREATE TABLE salas (
+    cod_sala VARCHAR(50) PRIMARY KEY,
+    bloco VARCHAR(50) NOT NULL,
+    numero INTEGER NOT NULL,
+    capacidade INTEGER NOT NULL CHECK (capacidade > 0),
+    tipo VARCHAR(50) NOT NULL
+);
+
+
+
+INSERT INTO salas (cod_sala, bloco, numero, capacidade, tipo) VALUES
+('SALA_A101', 'A', 101, 40, 'Aula'),
+('SALA_A102', 'A', 102, 35, 'Aula'),
+('SALA_A103', 'A', 103, 45, 'Aula'),
+('SALA_B201', 'B', 201, 30, 'Laboratório'),
+('SALA_B202', 'B', 202, 25, 'Laboratório'),
+('SALA_B203', 'B', 203, 50, 'Auditório'),
+('SALA_C301', 'C', 301, 40, 'Aula'),
+('SALA_C302', 'C', 302, 35, 'Aula'),
+('SALA_D401', 'D', 401, 60, 'Auditório'),
+('SALA_D402', 'D', 402, 20, 'Laboratório');
+
+CREATE TABLE IF NOT EXISTS grade (
+    id_grade SERIAL PRIMARY KEY,
+    cod_turma VARCHAR(100) NOT NULL,
+    cod_disciplina VARCHAR(100) NOT NULL,
+    ni_professor VARCHAR(100) NOT NULL,
+    cod_sala VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS frequencias (
+    id_frequencia SERIAL PRIMARY KEY,
+    matricula_aluno VARCHAR(100) NOT NULL,
+    cod_turma VARCHAR(100) NOT NULL,
+    cod_disciplina VARCHAR(100) NOT NULL,
+    total_aulas INTEGER NOT NULL CHECK (total_aulas > 0),
+    presencas INTEGER NOT NULL CHECK (presencas >= 0)
+);
+
+
+INSERT INTO grade (cod_turma, cod_disciplina, ni_professor, cod_sala)
+VALUES 
+('T001', 'D008', 'P041', 'SALA_D210'),
+('T008', 'D262', 'P010', 'SALA_D420');
+
+INSERT INTO frequencias (matricula_aluno, cod_turma, cod_disciplina, total_aulas, presencas)
+VALUES
+('A557', 'T001', 'D002', 20, 18),
+('A007', 'T002', 'D007', 25, 22);
+
+INSERT INTO frequencias 
+(matricula_aluno, cod_turma, cod_disciplina, total_aulas, presencas)
+VALUES
+('A101', 'T001', 'D002', 20, 19),
+('A102', 'T001', 'D002', 20, 17),
+('A103', 'T001', 'D002', 20, 15),
+
+('A201', 'T002', 'D007', 25, 24),
+('A202', 'T002', 'D007', 25, 21),
+('A203', 'T002', 'D007', 25, 20),
+
+('A301', 'T003', 'D010', 30, 28),
+('A302', 'T003', 'D010', 30, 27),
+('A303', 'T003', 'D010', 30, 22),
+
+('A401', 'T004', 'D015', 18, 18),
+('A402', 'T004', 'D015', 18, 16),
+('A403', 'T004', 'D015', 18, 14),
+
+('A501', 'T005', 'D020', 22, 21),
+('A502', 'T005', 'D020', 22, 19),
+('A503', 'T005', 'D020', 22, 18);
+
+CREATE OR REPLACE VIEW vw_professor_disciplinas AS
+SELECT 
+    ni_professor,
+    cod_disciplina,
+    cod_turma
+FROM grade
+ORDER BY ni_professor;
+
+SELECT * FROM vw_professor_disciplinas;
+
+INSERT INTO grade (cod_turma, cod_disciplina, ni_professor, cod_sala)
+VALUES 
+('T002', 'D015', 'P012', 'SALA_D110'),
+('T003', 'D020', 'P018', 'SALA_D115'),
+('T004', 'D030', 'P021', 'SALA_D120'),
+('T005', 'D045', 'P033', 'SALA_D130'),
+('T006', 'D052', 'P027', 'SALA_D140'),
+('T007', 'D060', 'P019', 'SALA_D150'),
+('T009', 'D075', 'P022', 'SALA_D160'),
+('T010', 'D080', 'P035', 'SALA_D170'),
+('T011', 'D095', 'P041', 'SALA_D180'),
+('T012', 'D105', 'P010', 'SALA_D190'),
+('T013', 'D120', 'P018', 'SALA_D200'),
+('T014', 'D135', 'P021', 'SALA_D210'),
+('T015', 'D150', 'P027', 'SALA_D220'),
+('T016', 'D165', 'P033', 'SALA_D230'),
+('T017', 'D180', 'P035', 'SALA_D240');
+
+CREATE OR REPLACE VIEW vw_professor_especifico AS
+SELECT *
+FROM grade
+WHERE ni_professor = 'P041';
+
+
+CREATE OR REPLACE VIEW vw_disciplinas_existentes AS
+SELECT DISTINCT cod_disciplina
+FROM grade;
+
+
+
+
+
